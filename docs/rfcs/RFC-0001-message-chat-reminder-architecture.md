@@ -53,8 +53,9 @@ Additionally, smartwatches often silence or drop foreground-service notification
 - `showNudge` cancels the silent countdown ID and posts under a separate `NOTIF_ID_NUDGE + personOffset` so One UI / Wear OS treats it as a fresh alert rather than a silent update.
 
 ### 3.4 Per-Person SLA Persistence (Room)
-- `ReplyGuardDatabase` (`reply_guard.db`) stores `SlaEventEntity` rows (`personKey`, `personName`, `timestampMs`, `triggerReason`, `source`, `outcome`, `responseTimeSeconds`, `metSla`).
+- `ReplyGuardDatabase` (`reply_guard.db`, currently `version = 2`) stores `SlaEventEntity` rows (`personKey`, `timestampMs`, `triggerReason`, `source`, `outcome`, `responseTimeSeconds`, `metSla`).
 - `SlaEventDao` exposes `observeRecentEvents(200)` and `observePerPersonSlaSummary()` (`GROUP BY personKey` calculating `totalTracked`, `metCount`, `missedCount`, and `avgResponseSeconds`).
+- **Migration Policy (Strict):** Never use `.fallbackToDestructiveMigration()` on `ReplyGuardDatabase`. Every schema bump **must** provide an explicit, non-destructive `Migration(from, to)` (e.g., `MIGRATION_1_2`) so user SLA history is never lost.
 
 ## 4. Known Android OS Constraints
 - If the device is **already locked** from outside WhatsApp and WhatsApp suppresses its notification, no unrooted on-device app can read WhatsApp's private database while locked; the `ACTION_USER_PRESENT` re-scan catches it immediately upon unlock.
