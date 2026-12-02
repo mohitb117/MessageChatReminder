@@ -319,6 +319,7 @@ fun MainScreen(
   }
 }
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun HeroStatusCard(
   watchedNames: List<String>,
@@ -395,9 +396,12 @@ private fun HeroStatusCard(
           }
         Text(
           text = "$reasonText • Elapsed ${formatSec(elapsedSec)} • Next alert in ${formatSec(remainingSec)}",
-          style = MaterialTheme.typography.bodyMedium,
+          style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
           Button(onClick = onOpenChatApp) { Text(openButtonLabel) }
           FilledTonalButton(onClick = onMarkDone) { Text("I Replied") }
           OutlinedButton(onClick = onSnooze) { Text("Snooze 1m") }
