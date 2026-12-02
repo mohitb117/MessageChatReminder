@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MessageChatReminder</string>
+    <string name="accessibility_service_description">Watches only WhatsApp to detect when you leave Ashima\'s chat without replying or lock/minimize right after chatting, and cancels reminders as soon as you send a reply.</string>
+</resources>

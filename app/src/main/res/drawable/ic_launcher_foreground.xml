@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft drop shadow under chat bubble -->
+    <path
+        android:fillColor="#28000000"
+        android:pathData="M34,35 L72,35 C78.6,35 84,40.4 84,47 L84,65 C84,71.6 78.6,77 72,77 L44,77 L31,85 L34,74 C28.4,72.2 24,67.1 24,61 L24,47 C24,40.4 29.4,35 34,35 Z" />
+
+    <!-- Main white chat bubble -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,32 L72,32 C78.6,32 84,37.4 84,44 L84,62 C84,68.6 78.6,74 72,74 L44,74 L30,82 L33.5,71 C27.8,69.2 24,64.1 24,58 L24,44 C24,37.4 29.4,32 34,32 Z" />
+
+    <!-- Chat message lines inside bubble -->
+    <path
+        android:fillColor="#128C7E"
+        android:pathData="M35,46 L61,46 C62.7,46 64,47.3 64,49 C64,50.7 62.7,52 61,52 L35,52 C33.3,52 32,50.7 32,49 C32,47.3 33.3,46 35,46 Z" />
+    <path
+        android:fillColor="#80CBC4"
+        android:pathData="M35,56 L54,56 C55.7,56 57,57.3 57,59 C57,60.7 55.7,62 54,62 L35,62 C33.3,62 32,60.7 32,59 C32,57.3 33.3,56 35,56 Z" />
+
+    <!-- Urgent coral-red reminder badge (top-right) -->
+    <path
+        android:fillColor="#FF5252"
+        android:pathData="M75,24 A13,13 0 1,0 75,50 A13,13 0 1,0 75,24 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:pathData="M75,24 A13,13 0 1,0 75,50 A13,13 0 1,0 75,24 Z" />
+
+    <!-- Clock / 5-min timer hands inside badge -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M75,30.5 L75,37.5 L80,40.5" />
+</vector>
