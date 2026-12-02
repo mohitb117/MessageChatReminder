@@ -64,7 +64,7 @@ class GuardRepository(context: Context) {
             triggerReason =
               runCatching { TriggerReason.valueOf(entity.triggerReason) }
                 .getOrDefault(TriggerReason.UNREPLIED_INCOMING),
-            outcome = "[${entity.personName}] ${entity.outcome}",
+            outcome = "[${entity.personKey.replaceFirstChar { it.uppercase() }}] ${entity.outcome}",
             source =
               runCatching { MessageSource.valueOf(entity.source) }
                 .getOrDefault(MessageSource.WHATSAPP),
@@ -100,7 +100,6 @@ class GuardRepository(context: Context) {
 
   fun appendEvent(
     personKey: String,
-    personName: String,
     reason: TriggerReason,
     outcome: String,
     source: MessageSource = MessageSource.WHATSAPP,
@@ -112,7 +111,6 @@ class GuardRepository(context: Context) {
       dao.insert(
         SlaEventEntity(
           personKey = personKey.trim().lowercase(),
-          personName = personName.trim().ifBlank { personKey },
           timestampMs = nowMs,
           triggerReason = reason.name,
           source = source.name,

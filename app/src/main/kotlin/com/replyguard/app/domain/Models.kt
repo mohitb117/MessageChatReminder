@@ -61,7 +61,7 @@ data class ReminderState(
   val status: ReminderStatus = ReminderStatus.IDLE,
   val triggerReason: TriggerReason = TriggerReason.UNREPLIED_INCOMING,
   val source: MessageSource = MessageSource.WHATSAPP,
-  val matchedContact: String = "Ashima",
+  val matchedContact: String = "",
   val firstTriggerAtMs: Long = 0L,
   val nextFireAtMs: Long = 0L,
   val nudgeCount: Int = 0,

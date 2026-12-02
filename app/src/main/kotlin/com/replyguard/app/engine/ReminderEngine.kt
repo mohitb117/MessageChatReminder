@@ -120,7 +120,6 @@ class ReminderEngine(
         is EngineAction.LogEvent ->
           repository.appendEvent(
             personKey = key,
-            personName = name,
             reason = action.reason,
             outcome = action.outcome,
             source = action.source,

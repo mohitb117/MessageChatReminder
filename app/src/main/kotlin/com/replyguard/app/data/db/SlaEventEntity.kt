@@ -11,7 +11,6 @@ import androidx.room.PrimaryKey
 data class SlaEventEntity(
   @PrimaryKey(autoGenerate = true) val id: Long = 0L,
   val personKey: String,
-  val personName: String,
   val timestampMs: Long,
   val triggerReason: String,
   val source: String,
@@ -22,7 +21,6 @@ data class SlaEventEntity(
 
 data class PersonSlaSummary(
   val personKey: String,
-  val personName: String,
   val totalTracked: Int,
   val metCount: Int,
   val missedCount: Int,

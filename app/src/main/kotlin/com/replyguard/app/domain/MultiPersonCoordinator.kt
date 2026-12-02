@@ -71,8 +71,8 @@ object MultiPersonCoordinator {
         )
       updated[key] = res.newState
       val displayName =
-        res.newState.matchedContact.takeIf { it.isNotBlank() }
-          ?: current.matchedContact.takeIf { it.isNotBlank() }
+        current.matchedContact.takeIf { it.isNotBlank() }
+          ?: res.newState.matchedContact.takeIf { it.isNotBlank() }
           ?: key
       for (action in res.actions) {
         if (action !is EngineAction.ScheduleExactAlarm && action !is EngineAction.CancelAlarm) {

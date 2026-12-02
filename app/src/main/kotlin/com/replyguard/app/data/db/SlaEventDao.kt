@@ -12,13 +12,12 @@ interface SlaEventDao {
   suspend fun insert(event: SlaEventEntity)
 
   @Query("SELECT * FROM sla_events ORDER BY timestampMs DESC LIMIT :limit")
-  fun observeRecentEvents(limit: Int = 50): Flow<List<SlaEventEntity>>
+  fun observeRecentEvents(limit: Int = 200): Flow<List<SlaEventEntity>>
 
   @Query(
     """
     SELECT
       personKey AS personKey,
-      MAX(personName) AS personName,
       COUNT(*) AS totalTracked,
       SUM(CASE WHEN metSla = 1 THEN 1 ELSE 0 END) AS metCount,
       SUM(CASE WHEN metSla = 0 THEN 1 ELSE 0 END) AS missedCount,

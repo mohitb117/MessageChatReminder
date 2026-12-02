@@ -275,7 +275,7 @@ fun MainScreen(
         }
         val filterPeople =
           (settings.watchedNames.map { it.trim().lowercase() to it.trim() } +
-            perPersonSla.map { it.personKey to it.personName })
+            perPersonSla.map { it.personKey to it.personKey.replaceFirstChar { c -> c.uppercase() } })
             .filter { it.first.isNotBlank() }
             .distinctBy { it.first }
         if (filterPeople.size > 1) {
@@ -597,7 +597,7 @@ private fun SlaScorecardCard(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text(
-                person.personName,
+                person.personKey.replaceFirstChar { it.uppercase() },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
               )
